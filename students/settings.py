@@ -12,6 +12,11 @@ DEBUG = False  # На проде должно быть False
 
 ALLOWED_HOSTS = ["*", "127.0.0.1", "localhost"]
 
+# ✅ Доверенные домены для CSRF (Railway)
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.railway.app",
+]
+
 # --- Приложения ---
 INSTALLED_APPS = [
     "django.contrib.admin",
