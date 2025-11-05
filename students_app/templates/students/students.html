@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Список студентов</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1 class="title">Список студентов</h1>
+
+            <div class="actions">
+                <a href="{% url 'add_student' %}" class="btn btn-add">➕ Добавить</a>
+
+                <!-- Форма выхода -->
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-logout">🚪 Выйти</button>
+                </form>
+            </div>
+        </div>
+
+        <ul class="student-list" id="studentList">
+            {% for student in students %}
+                <li class="student-item">
+                    <a href="{% url 'student_detail' student.pk %}" class="student-name">
+                        {{ student.first_name }} {{ student.last_name }}
+                    </a>
+                    <span class="student-group">({{ student.group }})</span>
+
+                    <div class="actions">
+                        <a href="{% url 'edit_student' student.pk %}" class="btn btn-edit">✏ Редактировать</a>
+                        <a href="{% url 'delete_student' student.pk %}" class="btn btn-delete"
+                           onclick="return confirm('Удалить студента {{ student.first_name }} {{ student.last_name }}?');">
+                            🗑 Удалить
+                        </a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+
+        {% if students %}
+            <p class="student-count">Всего студентов: {{ students.count }}</p>
+        {% else %}
+            <p class="no-data">Нет данных</p>
+        {% endif %}
+    </div>
+
+    <!-- Подключаем axios -->
+    <script type="module">
+        import axiosInstance from "{% static 'js/axiosInstance.js' %}";
+
+        // Пример запроса — можно использовать для автообновления списка студентов
+        async function fetchStudents() {
+            try {
+                const response = await axiosInstance.get("/students/");
+                console.log("✅ Список студентов получен:", response.data);
+            } catch (error) {
+                console.error("❌ Ошибка при получении списка студентов:", error);
+            }
+        }
+
+        // Можно вызвать функцию при загрузке страницы
+        window.addEventListener("DOMContentLoaded", fetchStudents);
+    </script>
+</body>
+</html>

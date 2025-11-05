@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Редактировать студента</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1 class="title">Редактировать {{ student.first_name }} {{ student.last_name }}</h1>
+            <a href="{% url 'student_list' %}" class="btn btn-back">⬅ Назад</a>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label for="first_name">Имя:</label>
+            <input type="text" id="first_name" name="first_name" value="{{ student.first_name }}" required>
+
+            <label for="last_name">Фамилия:</label>
+            <input type="text" id="last_name" name="last_name" value="{{ student.last_name }}" required>
+
+            <label for="age">Возраст:</label>
+            <input type="number" id="age" name="age" value="{{ student.age }}" required>
+
+            <label for="group">Группа:</label>
+            <input type="text" id="group" name="group" value="{{ student.group }}" required>
+
+            <label for="photo">Фото:</label>
+            {% if student.photo %}
+                <p>Текущее фото:</p>
+                <img src="{{ student.photo.url }}" alt="{{ student.first_name }}" width="120"><br>
+            {% endif %}
+            <input type="file" id="photo" name="photo" accept="image/*">
+
+            <button type="submit">Сохранить изменения</button>
+        </form>
+    </div>
+</body>
+</html>

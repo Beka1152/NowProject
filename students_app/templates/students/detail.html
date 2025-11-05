@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Информация о студенте</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1 class="title">{{ student.first_name }} {{ student.last_name }}</h1>
+            <a href="{% url 'student_list' %}" class="btn btn-back">⬅ Назад</a>
+        </div>
+
+        {% if student.photo %}
+            <img src="{{ student.photo.url }}" alt="Фото студента" class="student-photo">
+        {% endif %}
+
+        <p><strong>Возраст:</strong> {{ student.age }}</p>
+        <p><strong>Группа:</strong> {{ student.group.name }}</p>
+
+        <p><strong>Клубы:</strong>
+            {% if student.clubs.all %}
+                {% for club in student.clubs.all %}
+                    {{ club.name }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            {% else %}
+                Нет клубов
+            {% endif %}
+        </p>
+
+        <div class="actions">
+            <a href="{% url 'edit_student' student.pk %}" class="btn btn-edit">✏ Редактировать</a>
+            <a href="{% url 'delete_student' student.pk %}" class="btn btn-delete"
+               onclick="return confirm('Удалить студента {{ student.first_name }} {{ student.last_name }}?');">
+                🗑 Удалить
+            </a>
+        </div>
+    </div>
+</body>
+</html>
